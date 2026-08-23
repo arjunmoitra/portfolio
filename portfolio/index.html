@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arjun Moitra · Data Science & Applied ML</title>
+  <meta name="description" content="Arjun Moitra, Master's in Data Science at Guelph (4.0 GPA), CS from IIIT Delhi. Applied ML and NLP with a finance lean. LLM robustness, risk modeling, and financial news classification." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Arjun Moitra · Data Science & Applied ML" />
+  <meta property="og:description" content="ML and NLP that holds up outside the notebook. Stock return prediction from Reuters news, electricity price forecasting that beats the grid operator, and LLM robustness studies." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Arjun Moitra · Data Science & Applied ML" />
+  <meta name="twitter:description" content="ML and NLP that holds up outside the notebook. Open to DS/ML roles across Canada." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◆</text></svg>" />
+</head>
+<body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a href="#top" class="nav__logo" aria-label="Home">
+      <span class="nav__mark">AM</span><span class="nav__dot">.</span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#about"><span class="nav__num">01</span> About</a>
+      <a href="#projects"><span class="nav__num">02</span> Projects</a>
+      <a href="#experience"><span class="nav__num">03</span> Experience</a>
+      <a href="#skills"><span class="nav__num">04</span> Skills</a>
+      <a href="/resume.pdf" target="_blank" rel="noopener">Resume <span class="nav__ext">↗</span></a>
+      <button class="nav__kbd" id="paletteHint" type="button" aria-label="Open command palette">⌘K</button>
+      <a href="#contact" class="nav__cta">Contact</a>
+    </nav>
+    <button class="nav__burger" id="burger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+    <a href="/resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+  </div>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <canvas id="net" aria-hidden="true"></canvas>
+      <div class="hero__glow" aria-hidden="true"></div>
+
+      <div class="hero__inner">
+        <p class="hero__eyebrow reveal">
+          <span class="pulse-dot"></span> Open to work · open work permit, Canada
+        </p>
+        <h1 class="hero__title">
+          <span class="line"><span class="word reveal-up">Arjun</span></span>
+          <span class="line"><span class="word reveal-up d2 grad">Moitra.</span></span>
+        </h1>
+        <p class="hero__sub reveal d4">
+          Master's in Data Science at <strong>Guelph</strong> (4.0 GPA), CS from <strong>IIIT Delhi</strong>.
+          I build ML and NLP that holds up outside the notebook. That means stress testing
+          LLMs until they break on fake reviews, tuning a risk model on 100K insurance
+          quotes around revenue instead of accuracy, and training a deep learning
+          forecaster that beats Ontario's grid operator at its own price predictions.
+          <em>A good metric on its own does not convince me, I want to know where it breaks.</em>
+        </p>
+        <div class="hero__actions reveal d5">
+          <a href="#projects" class="btn btn--primary magnetic">View my work <span class="btn__arrow">↓</span></a>
+          <a href="#contact" class="btn btn--ghost magnetic">Get in touch</a>
+        </div>
+        <div class="hero__socials reveal d5">
+          <a href="https://github.com/arjunmoitra" target="_blank" rel="noopener">GitHub</a>
+          <span>/</span>
+          <a href="https://www.linkedin.com/in/arjun-moitra-568068278/" target="_blank" rel="noopener">LinkedIn</a>
+          <span>/</span>
+          <a href="mailto:arjunmoitra62@gmail.com">Email</a>
+        </div>
+      </div>
+
+      <div class="hero__ticker" aria-hidden="true">
+        <div class="ticker__track">
+          <span>Python</span><i>◆</i><span>PyTorch</span><i>◆</i><span>HuggingFace</span><i>◆</i>
+          <span>NLP</span><i>◆</i><span>LLMs</span><i>◆</i><span>scikit-learn</span><i>◆</i>
+          <span>SQL</span><i>◆</i><span>R</span><i>◆</i><span>Docker</span><i>◆</i>
+          <span>RAG</span><i>◆</i><span>Text Classification</span><i>◆</i><span>Statistics</span><i>◆</i>
+          <span>Python</span><i>◆</i><span>PyTorch</span><i>◆</i><span>HuggingFace</span><i>◆</i>
+          <span>NLP</span><i>◆</i><span>LLMs</span><i>◆</i><span>scikit-learn</span><i>◆</i>
+          <span>SQL</span><i>◆</i><span>R</span><i>◆</i><span>Docker</span><i>◆</i>
+          <span>RAG</span><i>◆</i><span>Text Classification</span><i>◆</i><span>Statistics</span><i>◆</i>
+        </div>
+      </div>
+
+      <a class="hero__scroll" href="#about" aria-label="Scroll to about">
+        <span class="hero__scroll-line"></span> scroll
+      </a>
+    </section>
+
+    <!-- ============ ABOUT (BENTO) ============ -->
+    <section class="section about" id="about">
+      <div class="section__head reveal">
+        <span class="section__num">01</span>
+        <h2 class="section__title">About <em>me</em></h2>
+      </div>
+
+      <div class="bento">
+        <article class="bento__card bento__card--bio reveal">
+          <p class="about__lede">
+            CS at IIIT Delhi, now finishing a Master's in Data Science at Guelph
+            at a <em>4.0</em>.
+          </p>
+          <p>
+            Most of my work is applied ML and NLP on messy, real data. I ran a robustness
+            study benchmarking RoBERTa against prompted LLMs for fake review detection,
+            built a risk model on 100K insurance quotes that tunes thresholds by revenue
+            rather than raw accuracy, and prototyped financial news classification at
+            Finstinct.ai. My current research applies LLaMA and BERT to predict stock
+            returns from more than a decade of Reuters news.
+          </p>
+          <p>
+            Reliability is a running theme in that work. Class imbalance, noisy labels,
+            prompts that flip predictions. A model that only shines on a clean benchmark
+            isn't finished.
+          </p>
+          <p>
+            My CS degree included a minor in design, and it shows in how I work. I think
+            past the metric, who uses this, what decision it drives, and whether it
+            actually helps.
+          </p>
+        </article>
+
+        <article class="bento__card bento__card--photo reveal">
+          <img src="me.jpg" alt="Arjun Moitra" loading="lazy"
+               onerror="this.parentElement.classList.add('is-empty'); this.remove()" />
+          <span class="bento__monogram" aria-hidden="true"></span>
+        </article>
+
+        <article class="bento__card bento__card--gpa reveal">
+          <span class="bento__big">4.0<small>/4.0</small></span>
+          <span class="bento__label">GPA · University of Guelph</span>
+        </article>
+
+        <article class="bento__card reveal">
+          <span class="bento__kicker">Research</span>
+          <h3>Stock return prediction</h3>
+          <ul class="chip-row">
+            <li>LLaMA</li><li>BERT</li>
+          </ul>
+          <span class="bento__status"><span class="pulse-dot"></span> In progress</span>
+        </article>
+
+        <article class="bento__card reveal">
+          <span class="bento__kicker">Currently</span>
+          <h3>M.Data Science @ Guelph</h3>
+          <p class="bento__note">Open to DS / ML roles across Canada</p>
+        </article>
+
+        <article class="bento__card bento__card--stack reveal">
+          <span class="bento__kicker">Stack</span>
+          <ul class="chip-row">
+            <li>Python</li><li>PyTorch</li><li>HuggingFace</li><li>scikit-learn</li>
+            <li>R</li><li>SQL</li><li>Docker</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="section projects" id="projects">
+      <div class="section__head reveal">
+        <span class="section__num">02</span>
+        <h2 class="section__title">Selected <em>projects</em></h2>
+      </div>
+
+      <div class="project reveal">
+        <div class="project__media">
+          <div class="project__visual project__visual--a">
+            <div class="mock-term mock-term--live" id="term">
+              <div class="mock-bar"><i></i><i></i><i></i><span>arjun@portfolio · try `help`</span></div>
+              <div class="mock-term__body" id="termBody">
+                <p class="tline t1"><b>$</b> etl --source reuters-news-archive</p>
+                <p class="tline t2"><span class="ok">✓</span> parsed 10M+ news articles</p>
+                <p class="tline t3"><span class="ok">✓</span> merged 50,000 tickers with market data</p>
+                <p class="tline t4"><span class="ok">✓</span> built queryable news database</p>
+                <p class="tline t5"><span class="run">→</span> fine-tuning LLaMA + BERT</p>
+                <p class="tline t6 term-promptline"><b>$</b>
+                  <input id="termInput" class="term-input" type="text" autocomplete="off"
+                         spellcheck="false" aria-label="Terminal input" placeholder="type `help` and hit enter" />
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="project__info">
+          <span class="project__index">/ 001 · featured · research</span>
+          <h3 class="project__title">Predicting Stock Returns from Financial News</h3>
+          <p>
+            Working with a Reuters news archive that holds more than 10 million articles
+            across 50,000 companies. I'm building the full pipeline, cleaning raw JSON,
+            ETL into a queryable database, and merging news with market data, before
+            applying LLaMA and BERT to turn headlines into
+            <em>signal</em>.
+          </p>
+          <div class="metrics">
+            <div class="metric"><b>10M+</b><span>News articles</span></div>
+            <div class="metric"><b>50K</b><span>Companies</span></div>
+            <div class="metric"><b>Multi-year</b><span>Archive depth</span></div>
+          </div>
+          <ul class="chip-row">
+            <li>LLaMA</li><li>BERT</li><li>NLP</li><li>ETL</li>
+            <li>Reuters archive</li><li>Market data</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="project project--flip reveal">
+        <div class="project__media" data-tilt>
+          <div class="project__visual project__visual--b">
+            <svg class="mock-chart" viewBox="0 0 300 160" preserveAspectRatio="none" aria-hidden="true">
+              <polyline class="mock-chart__line" points="0,130 30,120 60,125 90,95 120,105 150,70 180,80 210,50 240,60 270,25 300,35" />
+              <polyline class="mock-chart__area" points="0,130 30,120 60,125 90,95 120,105 150,70 180,80 210,50 240,60 270,25 300,35 300,160 0,160" />
+            </svg>
+          </div>
+        </div>
+        <div class="project__info">
+          <span class="project__index">/ 002 · featured</span>
+          <h3 class="project__title">Forecasting Ontario Electricity Prices</h3>
+
+          <p>
+  Can you beat the grid operator at its own forecast? I built a full pipeline
+  on two years of IESO market data and compared ARIMA and SARIMA against Random
+  Forest, XGBoost, LSTM, and GRU across one, two, and three hour horizons. GRU
+  won at the one and three hour horizons, cutting error against the IESO
+  official forecast by 36% at the one hour mark, but Random Forest actually
+  edged out GRU at the two hour horizon. That gap matters more than the
+  headline number. Sequence models clearly beat the classical baselines, but
+  the margin between the best deep learning model and the best tree based
+  model stayed thin across the board, so most of the lift comes from moving
+  past ARIMA style models at all, not from picking the fanciest architecture.
+  Splits are strictly temporal, so no future information leaks backward into
+  training.
+          </p>
+          <div class="metrics">
+            <div class="metric"><b>36%</b><span>RMSE cut vs IESO, h=1</span></div>
+            <div class="metric"><b>37%</b><span>MAE cut vs IESO, h=1</span></div>
+            <div class="metric"><b>8</b><span>Models benchmarked</span></div>
+          </div>
+          <ul class="chip-row">
+            <li>PyTorch</li><li>GRU</li><li>LSTM</li><li>XGBoost</li>
+            <li>ARIMA</li><li>PySpark</li><li>DVC</li><li>Time series</li>
+          </ul>
+          <a class="code-link" href="https://github.com/arjunmoitra/hoep-electricity-price-forecasting" target="_blank" rel="noopener">View code ↗</a>
+        </div>
+      </div>
+
+      <div class="project-grid">
+        <article class="project-card project-card--wide reveal">
+          <div class="project-card__cols">
+            <div>
+              <span class="project__index">/ 003</span>
+              <h3>Fake Review Detection with LLMs</h3>
+              <p>
+                How reliable are zero shot LLMs at catching fake reviews? Evaluated Qwen
+                and Mistral on the DIFRAUD dataset and stress tested them by rewording
+                prompts and varying review length. They turned out fragile. Predictions
+                flipped on 34% of reviews from reworded prompts alone, and the most
+                aggressive prompt pushed the model to label almost everything fake, which
+                tanked precision. Against a supervised baseline they fell short. The real
+                lesson is that <em>high recall can hide low reliability.</em>
+              </p>
+              <ul class="chip-row">
+                <li>RoBERTa</li><li>Qwen</li><li>Mistral</li><li>HuggingFace</li>
+                <li>Prompt engineering</li><li>Robustness analysis</li>
+              </ul>
+              <a class="code-link" href="https://github.com/arjunmoitra/Fake-Review-Detection" target="_blank" rel="noopener">View code ↗</a>
+            </div>
+            <div class="metrics metrics--stack">
+              <div class="metric"><b>0.62 → 1.00</b><span>Recall swing, one prompt</span></div>
+              <div class="metric"><b>34%</b><span>Prompt disagreement</span></div>
+              <div class="metric"><b>54%</b><span>Peak LLM error rate</span></div>
+            </div>
+          </div>
+
+          <div class="demo">
+            <div class="demo__head">
+              <span class="bento__kicker">Try it yourself</span>
+              <span class="demo__note">toy heuristic scorer, not the study's models</span>
+            </div>
+            <div class="demo__io">
+              <textarea id="reviewInput" rows="3"
+                placeholder="Paste a product review here and see how fake it looks…"></textarea>
+              <div class="demo__btns">
+                <button class="btn btn--primary demo__btn" id="scoreBtn" type="button">Score it</button>
+                <button class="btn btn--ghost demo__btn" id="sampleBtn" type="button">Sample</button>
+              </div>
+            </div>
+            <div class="demo__result" id="demoResult" hidden>
+              <div class="demo__gauge"><div class="demo__gauge-fill" id="gaugeFill"></div></div>
+              <div class="demo__verdict">
+                <b id="scoreVal">0%</b>
+                <span id="verdictText">fake looking</span>
+              </div>
+              <ul class="demo__signals" id="signalList"></ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card project-card--wide reveal">
+          <div class="project-card__cols">
+            <div>
+              <span class="project__index">/ 004</span>
+              <h3>Car Insurance Quote Prediction</h3>
+              <p>
+                101K insurance quotes, about 22% of them actually converted, a classic
+                imbalance problem. Used SMOTE with stratified cross validation across
+                five folds, then tuned decision thresholds by simulating revenue tradeoffs
+                rather than just maximizing accuracy.
+              </p>
+              <ul class="chip-row">
+                <li>Python</li><li>Logistic Regression</li><li>Random Forest</li>
+                <li>SMOTE</li><li>scikit-learn</li>
+              </ul>
+              <a class="code-link" href="https://github.com/arjunmoitra/Car_insurance-Classification-Project" target="_blank" rel="noopener">View code ↗</a>
+            </div>
+            <div class="metrics metrics--stack">
+              <div class="metric"><b>101K+</b><span>Training records</span></div>
+              <div class="metric"><b>5 folds</b><span>Cross validation</span></div>
+              <div class="metric"><b>SMOTE</b><span>Imbalance fix</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <span class="project__index">/ 005</span>
+          <h3>ITA Chatbot</h3>
+          <p>
+            An AI assistant that runs a quantized Mistral 7B entirely on your own machine,
+            with no API keys and no cloud bills. Talk to it, show it images, or drop in a
+            PDF and ask questions. Built with Streamlit and ChromaDB for the RAG layer.
+          </p>
+          <ul class="chip-row">
+            <li>Python</li><li>Streamlit</li><li>Mistral 7B</li><li>LLaVA</li>
+            <li>Whisper</li><li>ChromaDB</li><li>RAG</li>
+          </ul>
+          <a class="code-link" href="https://github.com/arjunmoitra/ITA_Chatbot" target="_blank" rel="noopener">View code ↗</a>
+        </article>
+
+        <article class="project-card reveal">
+          <span class="project__index">/ 006</span>
+          <h3>DNA Promoter Classification</h3>
+          <p>
+            Can you tell whether a DNA sequence is a gene promoter just from its three
+            letter patterns? Turns out you can. I used kmer frequency features on 36K
+            sequences and got an SVM to 80.7% accuracy with AUC 0.875, well above
+            logistic regression.
+          </p>
+          <div class="metrics metrics--compact">
+            <div class="metric"><b>80.7%</b><span>SVM accuracy</span></div>
+            <div class="metric"><b>0.875</b><span>ROC AUC</span></div>
+            <div class="metric"><b>36K+</b><span>Sequences</span></div>
+          </div>
+          <ul class="chip-row">
+            <li>Python</li><li>scikit-learn</li><li>SVM</li><li>kmers</li>
+          </ul>
+          <a class="code-link" href="https://github.com/arjunmoitra/Dna-promoter-classification-using-kmers" target="_blank" rel="noopener">View code ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="section experience" id="experience">
+      <div class="section__head reveal">
+        <span class="section__num">03</span>
+        <h2 class="section__title">Where I've <em>worked</em></h2>
+      </div>
+      <ol class="timeline">
+        <li class="timeline__item reveal">
+          <span class="timeline__date">Summer 2026 · in progress</span>
+          <div class="timeline__body">
+            <h3>University of Guelph · Research Assistant</h3>
+            <p>
+              Building an NLP pipeline over the Reuters news archive, which holds more than
+              10 million articles across 50,000 companies, to predict stock returns using
+              LLaMA and BERT. Currently on the data engineering stage, cleaning raw JSON,
+              building ETL into a queryable database, and merging news with market data.
+            </p>
+            <ul class="chip-row">
+              <li>10M+ articles</li><li>LLaMA / BERT</li><li>Reuters + market data</li><li>ETL</li>
+            </ul>
+          </div>
+        </li>
+        <li class="timeline__item reveal">
+          <span class="timeline__date">2024 to 2025</span>
+          <div class="timeline__body">
+            <h3>ETIDM Lab · Undergraduate Researcher</h3>
+            <p>
+              Built EduBot, a VR educational chatbot for Meta Quest 2 that lets students query
+              their own course PDFs inside an immersive environment. Wired together ASR, TTS,
+              and LLM based document Q&amp;A in Python, keeping latency low enough to not break
+              the VR experience. Ran a user study and shipped improvements based on what
+              actually confused people.
+            </p>
+            <ul class="chip-row">
+              <li>ASR + TTS + LLM Q&amp;A pipeline</li><li>Latency optimised for VR</li><li>User study + iteration</li>
+            </ul>
+          </div>
+        </li>
+        <li class="timeline__item reveal">
+          <span class="timeline__date">Summer 2024</span>
+          <div class="timeline__body">
+            <h3>Finstinct.ai · Machine Learning Intern</h3>
+            <p>
+              Prototyped an NLP classifier to sort financial news and reports into risk
+              categories for the internal analyst team. Owned the full pipeline from raw
+              text to documented results.
+            </p>
+            <ul class="chip-row">
+              <li>Financial NLP</li><li>Text classification</li>
+            </ul>
+          </div>
+        </li>
+        <li class="timeline__item reveal">
+          <span class="timeline__date">Fall 2024</span>
+          <div class="timeline__body">
+            <h3>Shipd · Content Developer (Freelance)</h3>
+            <p>
+              Wrote SQL, Python, and math problems with full step by step solutions for AI
+              training datasets, the kind where the wrong answer has to look almost right.
+            </p>
+            <ul class="chip-row">
+              <li>AI training data</li><li>SQL</li><li>Python</li><li>Math</li><li>Difficulty calibration</li>
+            </ul>
+          </div>
+        </li>
+        <li class="timeline__item reveal">
+          <span class="timeline__date">Spring 2024</span>
+          <div class="timeline__body">
+            <h3>Nahar Group · UI Designer, Intern</h3>
+            <p>
+              Designed 35+ Figma screens for a FinTech application. Turned out good data
+              products and good UI have a lot in common, both live or die by how you
+              handle edge cases.
+            </p>
+            <ul class="chip-row">
+              <li>35+ Figma screens</li><li>FinTech</li><li>End to end design</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="section skills" id="skills">
+      <div class="section__head reveal">
+        <span class="section__num">04</span>
+        <h2 class="section__title">What I <em>work with</em></h2>
+      </div>
+      <div class="skills__grid">
+        <article class="skill-card reveal">
+          <div class="skill-card__icon">◆</div>
+          <h3>LLMs &amp; NLP</h3>
+          <ul class="chip-row">
+            <li>LLaMA</li><li>BERT</li><li>RoBERTa</li><li>Qwen</li><li>Mistral</li>
+            <li>HuggingFace Transformers</li><li>spaCy</li><li>RAG</li><li>embeddings</li>
+          </ul>
+        </article>
+        <article class="skill-card reveal">
+          <div class="skill-card__icon">⌁</div>
+          <h3>ML &amp; Deep Learning</h3>
+          <ul class="chip-row">
+            <li>PyTorch</li><li>scikit-learn</li><li>XGBoost</li><li>GRU</li>
+            <li>LSTM</li><li>ARIMA</li><li>pandas</li><li>NumPy</li>
+          </ul>
+        </article>
+        <article class="skill-card reveal">
+          <div class="skill-card__icon">⛁</div>
+          <h3>Data &amp; Deploy</h3>
+          <ul class="chip-row">
+            <li>SQL</li><li>PySpark</li><li>DVC</li><li>Docker</li>
+            <li>FastAPI</li><li>Streamlit</li><li>ChromaDB</li><li>Google Cloud</li>
+          </ul>
+        </article>
+        <article class="skill-card reveal">
+          <div class="skill-card__icon">{ }</div>
+          <h3>Languages &amp; Viz</h3>
+          <ul class="chip-row">
+            <li>Python</li><li>R</li><li>Matplotlib</li><li>Seaborn</li><li>ggplot2</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact">
+      <div class="contact__inner reveal">
+        <p class="contact__kicker">Have a role? Have a question?</p>
+        <h2 class="contact__title">Let's build something <em>with data</em>.</h2>
+        <p class="contact__blurb">
+          I'm looking for data science and ML roles and open to relocation across Canada.
+          I hold an open work permit, so no sponsorship is needed. If you have a role, a
+          project, or just a question, drop me a message.
+        </p>
+        <a class="contact__email magnetic" href="mailto:arjunmoitra62@gmail.com">
+          Say hello <span>→</span>
+        </a>
+        <div class="contact__socials">
+          <a href="https://github.com/arjunmoitra" target="_blank" rel="noopener">GitHub @arjunmoitra</a>
+          <span>/</span>
+          <a href="https://www.linkedin.com/in/arjun-moitra-568068278/" target="_blank" rel="noopener">LinkedIn arjun-moitra</a>
+          <span>/</span>
+          <a href="mailto:arjunmoitra62@gmail.com">arjunmoitra62@gmail.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Built by Arjun Moitra · 2026</span>
+    <a href="#top" class="footer__top">Back to top ↑</a>
+  </footer>
+
+  <div class="palette" id="palette" hidden>
+    <div class="palette__backdrop" id="paletteBackdrop"></div>
+    <div class="palette__panel" role="dialog" aria-label="Command palette">
+      <input class="palette__input" id="paletteInput" type="text" placeholder="Type a command or search…"
+             autocomplete="off" spellcheck="false" />
+      <ul class="palette__list" id="paletteList" role="listbox"></ul>
+      <div class="palette__foot">
+        <span><b>↑↓</b> navigate</span><span><b>↵</b> select</span><span><b>esc</b> close</span>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="script.js"></script>
+  <script src="chat.js"></script>
+</body>
+</html>
