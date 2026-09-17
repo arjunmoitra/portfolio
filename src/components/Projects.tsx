@@ -12,7 +12,7 @@ const projects = [
     description:
       "How reliable are zero shot LLMs at catching fake reviews? I evaluated Qwen and Mistral on the DIFRAUD dataset and stress tested them by rewording prompts and varying review length. They turned out fragile. Predictions flipped on 34% of reviews from reworded prompts alone, and the most aggressive prompt pushed the model to label almost everything fake, which tanked precision. Against a supervised baseline they fell short. The real lesson is that high recall can hide low reliability.",
     tags: ["RoBERTa", "Qwen", "Mistral", "HuggingFace", "Prompt engineering", "Robustness analysis"],
-    github: "https://github.com/Ooreayo/Sequence_Marketing",
+    github: "https://github.com/arjunmoitra/llm-fake-review-robustness",
     featured: true,
     badge: "Featured",
     metrics: [
@@ -24,15 +24,15 @@ const projects = [
   {
     title: "Car Insurance Quote Prediction",
     description:
-      "101K insurance quotes, about 22% of them actually converted, a classic imbalance problem. I used SMOTE with stratified cross validation across five folds, then tuned decision thresholds by simulating revenue tradeoffs rather than just maximizing accuracy.",
-    tags: ["Python", "Logistic Regression", "Random Forest", "SMOTE", "scikit-learn"],
-    github: "https://github.com/arjunmoitra/Car_insurance-Classification-Project",
+      "101K insurance quotes, about 22% of them actually converted, a classic imbalance problem. I used class weighting with stratified cross validation across five folds, then tuned decision thresholds by simulating revenue tradeoffs rather than just maximizing accuracy.",
+    tags: ["Python", "Logistic Regression", "Random Forest", "Class weighting", "scikit-learn"],
+    github: "https://github.com/arjunmoitra/insurance-quote-conversion",
     featured: true,
     badge: "Featured",
     metrics: [
       { label: "Training Records", value: "101K+" },
       { label: "Cross validation", value: "5 folds" },
-      { label: "Imbalance Fix", value: "SMOTE" },
+      { label: "Imbalance Fix", value: "Class weights" },
     ],
   },
   {
@@ -50,7 +50,7 @@ const projects = [
     description:
       "Can you tell whether a DNA sequence is a gene promoter just from its three letter patterns? Turns out you can. I used kmer frequency features on 36K sequences and got an SVM to 80.7% accuracy with AUC 0.875, well above logistic regression.",
     tags: ["Python", "scikit-learn", "SVM", "Bioinformatics", "kmers"],
-    github: "https://github.com/arjunmoitra/Dna-promoter-classification-using-kmers",
+    github: "https://github.com/arjunmoitra/dna-promoter-kmers",
     featured: false,
     badge: null,
     metrics: [
