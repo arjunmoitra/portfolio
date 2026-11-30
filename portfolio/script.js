@@ -292,7 +292,7 @@ const showToast = (() => {
       ),
     whoami: () =>
       print(
-        "Arjun Moitra, data scientist. Guelph (4.0), CS @ IIIT Delhi.\nOpen to DS/ML roles across Canada."
+        "Arjun Moitra, full stack software engineer. Guelph (4.0), CS @ IIIT Delhi.\nOpen to full time, freelance, and contract work across Canada."
       ),
     about: () => goTo("about"),
     projects: () => goTo("projects"),
@@ -454,7 +454,7 @@ const showToast = (() => {
     { icon: "✉", label: "Send me an email", hint: "mailto", run: () => (window.location.href = "mailto:arjunmoitra62@gmail.com") },
     { icon: "gh", label: "Open GitHub", hint: "new tab", run: () => window.open("https://github.com/arjunmoitra", "_blank") },
     { icon: "in", label: "Open LinkedIn", hint: "new tab", run: () => window.open("https://www.linkedin.com/in/arjun-moitra-568068278/", "_blank") },
-    { icon: "◆", label: "Ask the AI agent", hint: "chat", run: () => {
+    { icon: "◆", label: "Chat with Pip", hint: "agent", run: () => {
         if (typeof window.openChat === "function") window.openChat();
       } },
     { icon: "$", label: "Play with the terminal", hint: "easter egg", run: () => {

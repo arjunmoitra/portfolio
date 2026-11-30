@@ -6,30 +6,25 @@
   /* ---------- build DOM ---------- */
   const root = document.createElement("div");
   root.innerHTML = `
-    <button class="chat-fab" id="chatFab" type="button" aria-label="Ask the AI agent">
+    <button class="chat-fab" id="chatFab" type="button" aria-label="Chat with Pip, Arjun's agent">
       <span class="chat-fab__icon">◆</span>
-      <span class="chat-fab__label">Ask my agent</span>
+      <span class="chat-fab__label">Chat with Pip</span>
       <span class="chat-fab__status is-offline" id="chatStatusDot" aria-hidden="true"></span>
     </button>
-    <section class="chat-panel" id="chatPanel" hidden aria-label="AI chat">
+    <section class="chat-panel" id="chatPanel" hidden aria-label="Chat with Pip">
       <header class="chat-panel__head">
         <div>
-          <b>Arjun's agent</b>
-          <span class="chat-panel__sub" id="chatSub">LangGraph · routes tools per question</span>
+          <b>Pip</b>
+          <span class="chat-panel__sub" id="chatSub">Arjun's agent · ask me anything</span>
         </div>
         <button class="chat-panel__close" id="chatClose" type="button" aria-label="Close chat">✕</button>
       </header>
       <div class="chat-panel__body" id="chatBody">
-        <div class="chat-msg chat-msg--bot chat-msg--offline-note" id="offlineNote" hidden>
-          Heads up, this agent's backend is not deployed yet, so it will not respond right now.
-          It runs fully locally while I finish hosting it. Feel free to look around, and reach
-          Arjun directly at arjunmoitra62@gmail.com in the meantime.
-        </div>
-        <div class="chat-msg chat-msg--bot">Hi, I am an agentic assistant with tools over Arjun's projects, resume, GitHub, and the web. Try: <em>which project used SMOTE?</em> or <em>what are the stars on the ITA Chatbot repo?</em></div>
+        <div class="chat-msg chat-msg--bot">Hey, I'm Pip, Arjun's agent. If you're curious about his background, digging into one of his projects, or just saying hi, hit me up. Hope you're having a great day.</div>
       </div>
       <form class="chat-panel__input" id="chatForm">
         <input id="chatInput" type="text" autocomplete="off" maxlength="500"
-               placeholder="Ask about Arjun's work…" aria-label="Message" />
+               placeholder="Ask Pip anything…" aria-label="Message" />
         <button class="btn btn--primary chat-send" type="submit">Send</button>
       </form>
     </section>`;
@@ -42,7 +37,6 @@
   const input = document.getElementById("chatInput");
   const statusDot = document.getElementById("chatStatusDot");
   const sub = document.getElementById("chatSub");
-  const offlineNote = document.getElementById("offlineNote");
   const history = [];
   let busy = false;
   let online = false;
@@ -66,10 +60,9 @@
     }
     statusDot.classList.toggle("is-offline", !online);
     statusDot.classList.toggle("is-online", online);
-    offlineNote.hidden = online;
     sub.textContent = online
-      ? "LangGraph · routes tools per question"
-      : "LangGraph · currently offline (local only)";
+      ? "Arjun's agent · ask me anything"
+      : "Arjun's agent · away right now";
   })();
 
   const scroll = () => { body.scrollTop = body.scrollHeight; };
@@ -104,7 +97,7 @@
     input.value = "";
     addMsg("chat-msg--user", text);
 
-    const thinking = addMsg("chat-msg--bot chat-msg--thinking", "thinking · routing tools…");
+    const thinking = addMsg("chat-msg--bot chat-msg--thinking", "one sec, digging through Arjun's stuff…");
 
     try {
       const res = await fetch(`${API_BASE}/api/chat`, {
@@ -126,7 +119,7 @@
       thinking.remove();
       addMsg(
         "chat-msg--bot chat-msg--error",
-        `The agent is offline right now (${err.message}). ` +
+        "Looks like I'm away right now, try me again a bit later. " +
         "You can still reach Arjun at arjunmoitra62@gmail.com."
       );
     } finally {

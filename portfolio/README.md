@@ -25,7 +25,7 @@ Drop your resume PDF into this folder as `resume.pdf` — the nav's Resume link 
 
 - **⌘K command palette** — Cmd/Ctrl+K anywhere (or the `⌘K` button in the nav): jump to sections, open resume, copy email, open GitHub/LinkedIn.
 - **Interactive terminal** — the featured project's terminal accepts real commands: `help`, `whoami`, `projects`, `resume`, `clear`, and a hidden `sudo hire-arjun`.
-- **Fake-review scorer** — a toy heuristic demo inside the Fake Review Detection card; visitors paste a review and get a "fake %" with the signals that fired.
+- **AI agent chat** — a FastAPI + LangGraph backend (see `../portfolio-agent`) that answers questions over the projects, resume, and GitHub; the widget falls back to an offline note when that backend isn't deployed.
 
 ## Where things live
 
