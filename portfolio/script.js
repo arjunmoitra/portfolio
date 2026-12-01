@@ -452,6 +452,7 @@ const showToast = (() => {
         catch { window.location.href = "mailto:arjunmoitra62@gmail.com"; }
       } },
     { icon: "✉", label: "Send me an email", hint: "mailto", run: () => (window.location.href = "mailto:arjunmoitra62@gmail.com") },
+    { icon: "◷", label: "Book a short chat", hint: "20 min", run: () => window.open("https://script.google.com/macros/s/AKfycbwbEADWw0DJCuIdxnJRUx_KcKzkI6wEqyLhfUYt0cmlGl9OZXAkN8xAOmgLjNsBwbPP5Q/exec", "_blank") },
     { icon: "gh", label: "Open GitHub", hint: "new tab", run: () => window.open("https://github.com/arjunmoitra", "_blank") },
     { icon: "in", label: "Open LinkedIn", hint: "new tab", run: () => window.open("https://www.linkedin.com/in/arjun-moitra-568068278/", "_blank") },
     { icon: "◆", label: "Chat with Pip", hint: "agent", run: () => {

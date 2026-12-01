@@ -664,6 +664,20 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
 }
 .contact__email span { transition: transform 0.3s var(--ease); }
 .contact__email:hover span { transform: translateX(6px); }
+.contact__actions {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 16px;
+}
+.contact__email--book {
+  background: var(--grad); border-color: transparent; color: #fff;
+}
+.contact__email--book:hover {
+  border-color: transparent;
+  box-shadow: 0 10px 44px rgba(124, 108, 255, 0.45);
+}
+.contact__book-note {
+  margin-top: 20px; color: var(--text-dim);
+  font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.04em;
+}
 .contact__socials {
   margin-top: 36px; display: flex; justify-content: center; gap: 16px;
   font-size: 0.92rem;
